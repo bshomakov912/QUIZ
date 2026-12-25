@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Нұрлан 40 · Квиз</title>
+<meta name="claude:search" content="Нұрлан ағаның 40 жасқа толған туған күніне арналған квиз. QR арқылы қосылып, есімді жазады, 10 сұраққа жауап береді. Жылдам жауапқа 2 есе ұпай беріледі, 3 жеңімпаз мінбеде көрсетіледі. Kahoot үлгісіндегі ойын.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0e0e14;--card:#1a1a26;--tx:#f4f4fa;--mu:#9a9ab0;--lime:#c6f432;--vio:#6d3df5;--A:#f59e0b;--B:#7c3aed;--C:#ec4899;--D:#bef264;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(circle at 15% 0,#2a1a6b,var(--bg) 55%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#app{max-width:1100px;margin:0 auto;padding:16px}
+h1{margin:0 0 8px;font-size:clamp(28px,5vw,52px);line-height:1.1}h1 span,.lime{color:var(--lime)}
+.card{background:var(--card);border-radius:20px;padding:20px;flex:1;min-width:260px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch}
+.big{font-size:clamp(56px,10vw,110px);font-weight:800;color:var(--lime);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{background:var(--vio);padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 22px;cursor:pointer;background:var(--lime);color:#111;font-size:18px}
+button:disabled{opacity:.5}
+input{font:inherit;width:100%;padding:14px;border-radius:12px;border:2px solid #34345a;background:#12121c;color:var(--tx);margin:8px 0;font-size:18px}
+.url{font-size:12px;padding:8px}#chips .chip{font-size:20px;overflow-wrap:anywhere}.qr{background:#fff;padding:12px;border-radius:16px;display:inline-block;min-height:60px}
+small,.mu{color:var(--mu)}
+.q{font-size:clamp(24px,4vw,44px);font-weight:800;margin:8px 0 16px}
+.tm{width:84px;height:84px;border-radius:50%;border:6px solid var(--C);display:grid;place-items:center;font-size:36px;font-weight:800;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border-radius:16px;padding:20px 16px;font-size:clamp(16px,2.6vw,26px);font-weight:800;color:#fff;text-align:left;min-height:84px;display:flex;gap:10px;align-items:center}
+.opt.D{color:#111}.opt.dim{opacity:.25}.opt.ok{outline:5px solid var(--lime)}
+.A{background:var(--A)}.B{background:var(--B)}.C{background:var(--C)}.D{background:var(--D)}
+.lb div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2c2c44;font-weight:700}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:24px 0;text-align:center}
+.pod div{border-radius:16px 16px 0 0;padding:12px 8px;width:30%;font-weight:800}
+.pod b{display:block;font-size:44px}.msg{font-size:28px;font-weight:800;text-align:center;margin:60px 0}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"><div class="msg">Жүктелуде…</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ===== ОСЫ ЖЕРГЕ Firebase берген firebaseConfig мәндерін қойыңыз =====
+const firebaseConfig = {
+  apiKey: "AIzaSyBoONUJlbh6yzDiOZRXDXrAZwg2JoMK6rs",
+  authDomain: "nurlan-40.firebaseapp.com",
+  databaseURL: "https://nurlan-40-default-rtdb.firebaseio.com",
+  projectId: "nurlan-40",
+  storageBucket: "nurlan-40.firebasestorage.app",
+  messagingSenderId: "160743342697",
+  appId: "1:160743342697:web:fd9517a3cac227c88a58f8",
+  measurementId: "G-WS7GST67N0"
+};
+// ======================================================================
+</script>
+<script>
+const Q=[
+["Нұрлан айдайтын автокөлік қандай?",["Toyota Land Cruiser Prado","Hyundai Sonata","Toyota Camry 45","Lexus ES 350"],2],
+["Нұрлан мен Раушанның некелескен күні?",["20 қыркүйек 2007 жыл","12 қыркүйек 2008 жыл","20 қазан 2008 жыл","20 қыркүйек 2008 жыл"],3],
+["Нұрлан айдайтын көліктің мемлекеттік нөмірі қандай?",["868 MAY","868 MYA","686 MYA","886 MYA"],1],
+["Нұрлан қай мекемеде жұмыс істейді?",["ӨзенМұнайГаз","Теңге OIL","ҚазМұнайГаз","Маңғыстаумұнайгаз"],1],
+["Нұрланның руы қандай?",["Тобыш","Жеменей","Қырықмылтық","Шоңай"],2],
+["Нұрланның нағашы жұртының руы қандай?",["Табын","Таз","Тама","Шеркеш"],1],
+["Нұрланның қайын жұрты, яғни Раушанның руы қандай?",["Мұңал","Жаңай","Бәли","Есенқұл"],2],
+["Нұрлан мен Раушанның балаларының есімдері (үлкенінен кішісіне қарай)?",["Сұлу, Баян, Данияр, Нұрали","Баян, Сұлу, Нұрали, Данияр","Баян, Сұлу, Данияр, Нұрали","Данияр, Баян, Сұлу, Нұрали"],2],
+["Раушанның туған күні?",["11 наурыз 1989 жыл","11 наурыз 1990 жыл","1 наурыз 1990 жыл","11 мамыр 1990 жыл"],1],
+["Нұрланның ең алғаш айдаған машинасы қандай?",["Ақ Жигули","Көк Москвич","Қара Волга","Ақ Нива"],0]
+];
+const N=Q.length,LIM=20,WAIT=7,FAST=5000,L="ABCD";
+const $=s=>document.querySelector(s),app=$('#app');
+const h=(t,c,x,...k)=>{const e=document.createElement(t);if(c)e.className=c;if(x instanceof Node||Array.isArray(x))k.unshift(x);else if(x!=null)e.textContent=x;k.flat().forEach(n=>n&&e.append(n));return e};
+const idd=(e,i)=>(e.id=i,e);
+const btn=(t,f)=>{const b=h('button',null,t);b.onclick=f;return b};
+let db,isHost=false,S=null,players={},answers={},t0=0,key='',revKey='',autoKey='',joined=false,inp,qrBox;
+let me={id:null,name:''};
+try{me.id=localStorage.getItem('pid');me.name=localStorage.getItem('pname')||''}catch(e){}
+if(!me.id){me.id=Math.random().toString(36).slice(2,10);try{localStorage.setItem('pid',me.id)}catch(e){}}
+const msg=t=>app.replaceChildren(h('div','msg',t));
+const go=(phase,q)=>db.doc('game/state').set({gid:S.gid,phase,q}).catch(e=>msg('Қате: '+(e.code||e)));
+const newGame=()=>db.doc('game/state').set({gid:Date.now().toString(36),phase:'lobby',q:0}).catch(e=>msg('Қате: '+(e.code||e)));
+const gp=()=>Object.values(players).filter(p=>p.gid===S.gid);
+const ga=()=>Object.values(answers).filter(a=>a.gid===S.gid);
+const myAns=()=>S&&answers[S.gid+'_'+S.q+'_'+me.id];
+const pts=a=>a.ms<=FAST?1000:500;
+function score(pid){let t=0;for(const a of ga())if(a.pid===pid&&a.c===Q[a.q][2]&&(S.phase==='end'||a.q<S.q||(a.q===S.q&&S.phase==='reveal')))t+=pts(a);return t}
+const rank=()=>gp().map(p=>({n:p.name,id:p.pid,s:score(p.pid)})).sort((a,b)=>b.s-a.s);
+
+function drawQR(){qrBox.replaceChildren();try{new QRCode(qrBox,{text:inp.value,width:240,height:240,colorDark:'#0e0e14',colorLight:'#ffffff'})}catch(e){qrBox.textContent='QR жүктелмеді'}}
+
+function render(){
+  if(!S){key='';app.replaceChildren(h('div','card',h('h1',null,'Нұрлан 40 🎉'),isHost?btn('Ойынды дайындау',newGame):h('p','mu','Ойын әлі басталмады, күте тұрыңыз…')));return}
+  const k=[S.gid,S.phase,S.q,isHost,joined||!!players[S.gid+'_'+me.id],!!myAns()].join();
+  if(k!==key){key=k;build()}
+  upd();
+}
+
+function build(){
+  const P=S.phase,q=Q[S.q]||Q[0],inG=joined||!!players[S.gid+'_'+me.id];
+  let v;
+  if(isHost){
+    if(P==='lobby'){
+      qrBox=h('div','qr');inp=h('input','url');inp.value=location.href.split('#')[0]+'#play';inp.oninput=drawQR;
+      v=h('div','row',
+        h('div','card',h('h1',null,'Телефонды алыңыз! 📱'),qrBox,inp,h('small',null,'QR-ды сканерлеп, атыңызды жазыңыз'),idd(h('div','chips'),'chips')),
+        h('div','card',h('h1',null,'Нұрлан ағаға 40 жас! 🎂'),idd(h('div','big','0'),'cnt'),h('div','mu','адам қосылды'),btn('Ойынды бастау ▶',()=>go('question',0))));
+      setTimeout(drawQR,0);
+    }else if(P==='question'||P==='reveal'){
+      const rv=P==='reveal',d=[0,0,0,0];ga().filter(a=>a.q===S.q).forEach(a=>d[a.c]++);
+      v=h('div',null,
+        h('div','row',h('div',null,h('div','lime','Сұрақ '+(S.q+1)+' / '+N+' · жылдам жауап ×2 ⚡'),h('div','q',q[0])),rv?null:idd(h('div','tm','20'),'tm')),
+        h('div','opts',q[1].map((o,i)=>h('div','opt '+L[i]+(rv?(i===q[2]?' ok':' dim'):''),L[i]+'  '+o+(rv?'  ('+d[i]+')':'')))),
+        rv?h('div','card',h('h3',null,'Үздіктер'),idd(h('div','lb'),'lb'),idd(h('p','mu'),'nx')):idd(h('p','mu'),'na'));
+    }else{
+      const r=rank().slice(0,3),cl=['#6d3df5','#c6f432','#ec4899'],ord=[1,0,2],ht=[160,220,120];
+      v=h('div',null,h('h1',null,'Жеңімпаздар! Құттықтаймыз 🎉'),
+        h('div','pod',ord.map((i,j)=>{const e=h('div',null,null,h('div',null,r[i]?r[i].n:'—'),h('b',null,String(i+1)),h('small',null,r[i]?r[i].s+' ұпай':''));e.style.background=cl[j];e.style.height=ht[j]+'px';if(j===1)e.style.color='#111';return e})),
+        btn('Жаңа ойын',newGame));
+    }
+  }else{
+    if(!inG){
+      const ni=h('input',null);ni.placeholder='Атыңыз';ni.value=me.name;ni.maxLength=40;
+      v=h('div','card',h('h1',null,'Нұрлан 40 🎂'),h('p','mu','Атыңызды жазып, ойынға қосылыңыз'),ni,btn('Қосылу',()=>{
+        const n=ni.value.trim();if(!n)return;me.name=n;try{localStorage.setItem('pname',n)}catch(e){}
+        joined=true;db.doc('players/'+S.gid+'_'+me.id).set({gid:S.gid,pid:me.id,name:n}).catch(e=>{joined=false;msg('Қате: '+(e.code||e))});render()}));
+    }else if(P==='lobby'){
+      v=h('div','card',h('h1',null,'Қосылдыңыз ✓'),h('p','mu','Ойын жақында басталады…'),idd(h('div','big','0'),'cnt'),h('div','mu','адам қосылды'));
+    }else if(P==='question'){
+      const a=myAns();
+      v=a?h('div','card',h('h1',null,'Жауап қабылданды ✓'),h('p','mu','Нәтижені экраннан күтіңіз…')):
+        h('div',null,h('div','lime','Сұрақ '+(S.q+1)+' / '+N),h('div','q',q[0]),idd(h('div','tm','20'),'tm'),
+          h('div','opts',q[1].map((o,i)=>{const b=h('button','opt '+L[i],L[i]+'  '+o);b.onclick=()=>{
+            if(myAns())return;db.doc('answers/'+S.gid+'_'+S.q+'_'+me.id).set({gid:S.gid,q:S.q,pid:me.id,c:i,ms:Date.now()-t0}).catch(e=>msg('Қате: '+(e.code||e)))};return b})));
+    }else if(P==='reveal'){
+      const a=myAns(),ok=a&&a.c===q[2];
+      v=h('div','card',h('h1',null,ok?'Дұрыс! ✅':a?'Қате ❌':'Жауап берілмеді'),h('p','lime',ok?'+'+pts(a)+(a.ms<=FAST?' ұпай ⚡×2':' ұпай'):'Дұрыс жауап: '+q[1][q[2]]),idd(h('div','big','0'),'my'),h('div','mu',''),idd(h('div','mu'),'rk'));
+    }else{
+      v=h('div','card',h('h1',null,'Ойын аяқталды 🎉'),idd(h('div','big','0'),'my'),idd(h('div','mu'),'rk'));
+    }
+  }
+  if(isHost&&(P==='question'||P==='reveal'))v.append(h('p',null,null,btn('Қайта бастау',newGame)));
+  app.replaceChildren(v);
+}
+
+function upd(){
+  const ps=gp(),set=(i,t)=>{const e=$('#'+i);if(e)e.textContent=t};
+  set('cnt',ps.length);
+  const ch=$('#chips');if(ch)ch.replaceChildren(...ps.map(p=>h('span','chip',p.name)));
+  set('na',ga().filter(a=>a.q===S.q).length+' / '+ps.length+' адам жауап берді');
+  const lb=$('#lb');if(lb)lb.replaceChildren(...rank().slice(0,5).map((r,i)=>h('div',null,null,h('span',null,(i+1)+'. '+r.n),h('span','lime',r.s+' ұпай'))));
+  if($('#my')){const r=rank(),i=r.findIndex(x=>x.id===me.id);set('my',i>=0?r[i].s:0);set('rk',i>=0?'ұпай · '+(i+1)+'-орын / '+r.length:'ұпай')}
+}
+
+setInterval(()=>{
+  if(!S)return;
+  if(S.phase==='reveal'){
+    const w=Math.max(0,WAIT-Math.floor((Date.now()-t0)/1000)),e=$('#nx'),k=S.gid+S.q;
+    if(e)e.textContent=(S.q+1<N?'Келесі сұрақ ':'Қорытынды ')+w+' секундтан кейін';
+    if(isHost&&w<=0&&autoKey!==k){autoKey=k;go(S.q+1<N?'question':'end',S.q+1<N?S.q+1:S.q)}
+    return}
+  if(S.phase!=='question')return;
+  const left=Math.max(0,LIM-Math.floor((Date.now()-t0)/1000)),el=$('#tm');if(el)el.textContent=left;
+  if(isHost){const n=gp().length,na=ga().filter(a=>a.q===S.q).length,rk=S.gid+S.q;
+    if((left<=0||(n>0&&na>=n))&&revKey!==rk){revKey=rk;go('reveal',S.q)}}
+},500);
+
+(()=>{
+  if(!firebaseConfig.databaseURL){msg('Алдымен Firebase баптауын файлға қойыңыз');return}
+  isHost=location.hash!=='#play';
+  try{
+    firebase.initializeApp(firebaseConfig);
+    const r=p=>firebase.database().ref(p);
+    db={
+      doc:p=>({set:v=>r(p).set(v),onSnapshot:(f,e)=>r(p).on('value',x=>f({exists:x.exists(),data:()=>x.val()}),e)}),
+      collection:p=>({onSnapshot:(f,e)=>r(p).on('value',x=>f({docs:Object.entries(x.val()||{}).map(([id,v])=>({id,data:()=>v}))}),e)})
+    };
+  }catch(e){msg('Firebase қатесі: '+e.message);return}
+  const er=e=>msg('Қате: '+(e.code||e));
+  db.doc('game/state').onSnapshot(s=>{const n=s.exists?s.data():null;
+    if(!S||!n||n.phase!==S.phase||n.q!==S.q||n.gid!==S.gid)t0=Date.now();
+    if(n&&S&&n.gid!==S.gid)joined=false;
+    S=n;render()},er);
+  db.collection('players').onSnapshot(s=>{players={};s.docs.forEach(d=>players[d.id]=d.data());if(S)render()},er);
+  db.collection('answers').onSnapshot(s=>{answers={};s.docs.forEach(d=>answers[d.id]=d.data());if(S)render()},er);
+  setTimeout(()=>{if(!S&&!isHost)render()},4000);
+})();
+</script>
+</body>
+</html>
